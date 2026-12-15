@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, write $\\sigma(n)=\\sum_{d\\mid n}d$ for the sum of its positive divisors.",
+      "id": "divisor-sum-definition",
+      "lean_fragment": "ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x\\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$, $\\gcd(a,b)=1$, and $\\sigma(a)=\\sigma(b)$.",
+      "id": "strict-pair-interval",
+      "lean_fragment": "((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Nat.Coprime p.1 p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\gcd(a,b)=1$, and $\\sigma(a)=\\sigma(b)$",
+      "id": "coprime-equal-sums",
+      "lean_fragment": "Nat.Coprime p.1 p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\varepsilon>0$",
+      "id": "positive-real-epsilon",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $\\varepsilon>0$ there is a real $x_0\\ge 1$ such that $h(x)>x^{2-\\varepsilon}$ for every real $x>x_0$?",
+      "id": "eventual-strict-lower-bound",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ x₀ : ℕ, ∀ x : ℕ, x₀ < x → (x : ℝ) ^ ((2 : ℝ) - ε) < (h x : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-68334ecb4007ea041cba11f1fe057354d6a0fe1b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target specifies the counted pairs and expresses the eventual bound as a closed Lean proposition. The natural-number cutoff suffices because the exponent can be taken slightly closer to two before transferring the bound to real cutoffs.",
+      "credit": "Paul Erdős stated the conjecture in 1974. Shisheng Li and Zhong Zhuang obtained the bound using a reduction following Pollack and Pomerance and an adaptation of OpenAI's weighted dilation graph argument. Yao Xu's fixed Lean formalization assembles the proof of the coprime bound.",
+      "motivation": "Counting coprime pairs with equal sums of divisors measures how often the divisor-sum function takes the same value at inputs that share no prime factor. Erdős asked whether this count eventually exceeds every power with exponent below two.",
+      "statement": "For real $x\\ge 1$, let $h(x)$ count pairs of positive integers $(a,b)$ with $1\\le a<b<x$, $\\gcd(a,b)=1$, and $\\sigma(a)=\\sigma(b)$.\n\nIs it true that for every real $\\varepsilon>0$ there is a real $x_0\\ge 1$ such that $h(x)>x^{2-\\varepsilon}$ for every real $x>x_0$?",
+      "title": "Erdős’s nearly quadratic lower bound for coprime pairs with equal divisor sums"
+    },
+    "zh": {
+      "contribution": "冻结目标明确给出计数范围、互素与等约数和条件，以及逐个正误差的最终严格下界。由自然数截点推到实数截点时，可先用更小的正误差留出幂次余量。",
+      "credit": "保罗·埃尔德什于 1974 年提出猜想。李、庄沿用波拉克与波默兰斯的归约思路，并改造 OpenAI 的加权膨胀图论证来证明所需的素数供给。固定版本的 Lean 形式化由 Yao Xu 完成。",
+      "motivation": "互素整数没有共同的素因子，但约数和仍可能相等。埃尔德什问，对于每个小于二的指数，这类互素对的数量是否最终超过截点的相应幂次。",
+      "statement": "对实数 $x\\ge 1$，令 $h(x)$ 表示满足 $1\\le a<b<x$、$\\gcd(a,b)=1$ 和 $\\sigma(a)=\\sigma(b)$ 的正整数对 $(a,b)$ 的个数。\n\n是否对每个实数 $\\varepsilon>0$，都存在实数 $x_0\\ge 1$，使得每个实数 $x>x_0$ 都满足 $h(x)>x^{2-\\varepsilon}$？",
+      "title": "埃尔德什关于互素等约数和对的近二次下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-050021-92EB-ErdosCoprimeEqualDivisorSumsNearlyQuadratic",
+  "review_scope": {
+    "boundary_cases": "Finset.Ico includes 1 and excludes x, and the filter excludes a = b. At a real cutoff x the count equals the natural count at ⌈x⌉, including when x is integral. A threshold can always be enlarged to at least 1. An exponent at or below zero is evaluated only at sufficiently large positive cutoffs.",
+    "correspondence": {
+      "conclusion": "The natural count, cast to ℝ, strictly exceeds the real power of the cutoff with exponent 2 − ε. The Lean comparison writes the smaller expression on the left.",
+      "correspondence": "Natural cutoffs are a restriction of real cutoffs. For the other direction take δ = min(ε/2, 1) and n = ⌊x⌋ ≥ x/2 for x ≥ 2. With p = 2 − δ, h_real(x) ≥ h_nat(n) > n^p ≥ 2^(−p)x^p. As ε − δ > 0, the last expression exceeds x^(2−ε) beyond a larger cutoff.",
+      "definitions": "The finite product of the two natural intervals [1,x) is filtered by strict ordering, natural coprimality, and equal sums of first powers of divisors. Its cardinality is h. On real cutoffs the count uses the same positive integer pairs.",
+      "hypotheses": "Both members of a pair are positive integers. The lower bound ranges over every real ε > 0, with an ε-dependent cutoff and a strict condition on each later x.",
+      "reviewer": "site-review-mUqueQa3mOVxqc6_md_MJEIpZvSPZpKj9QfWG-MlmJA",
+      "scope": "The frozen proposition is the complete coprime clause from Er74b. The saved original-conjecture reference covers both the h definition and its conjectured bound. The saved prior-solution at commit 6280393739de142f3c54160ce7083110ed55f194 covers the entire positive direction. Formal Conjectures provides a background statement. https://github.com/cadamcat/equal-divisor-sums-lean4/blob/6280393739de142f3c54160ce7083110ed55f194/Erdos824/Theorem.lean#L16-L19",
+      "source_statement": "Er74b, Section III, printed p. 201 defines h by σ(a) = σ(b), (a,b) = 1 and a < b < x. On printed p. 202 immediately after (6), Erdős conjectures that for every ε > 0 and x > x₀(ε), the two counts R(x) and h(x) each exceed x^(2−ε). This entry addresses the h assertion. https://users.renyi.hu/~p_erdos/1974-27.pdf#page=6"
+    },
+    "dependencies": "The target imports Mathlib for finite intervals, divisors, coprimality and real powers. Both saved languages match the frozen prose and render all 12 inline math expressions with KaTeX 0.19.1, including the divisor condition, subscript and exponent. The fixed proof source has a separate dependency chain through Erdos824.Final and the Li–Zhuang bridge.",
+    "domains": "The pair coordinates and the Lean cutoff are naturals. The source presentation allows real cutoffs at least 1. The exponent parameter and comparison are real. The atTop theorem over ℕ is equivalent to an explicit natural threshold by replacing x₀ < x with x₀ + 1 ≤ x.",
+    "nonvacuity": "There are cutoffs beyond every threshold and positive ε arbitrarily close to zero. The pair (14,15) gives a concrete nonzero count at x = 16. The eventual claim concerns the growth of the count, with fixed finite examples serving only to illustrate membership.",
+    "preparer": "site-publication-68334ecb4007ea041cba11f1fe057354d6a0fe1b",
+    "reviewer": "site-review-mUqueQa3mOVxqc6_md_MJEIpZvSPZpKj9QfWG-MlmJA",
+    "source_sha256": "157d920a90641cb5ae29d5edaa0335b182e6caf6b3df6484c344fda369b85736",
+    "target_digest": "192abfa3d370ffe83d1a53353a6be25ef45cad46ff35741c0b6d009ddd6dfb27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Er74b, Section III, printed page 202, conjecture after equation (6), with the coprime count defined on page 201.",
+    "path": "README.md",
+    "prior_credit": "Erdős stated the lower-bound conjecture. The fixed equal divisor sums Lean formalization proves the coprime statement and calls its final proof.",
+    "revision": "68334ecb4007ea041cba11f1fe057354d6a0fe1b",
+    "sha256": "157d920a90641cb5ae29d5edaa0335b182e6caf6b3df6484c344fda369b85736"
+  },
+  "source_digest": "157d920a90641cb5ae29d5edaa0335b182e6caf6b3df6484c344fda369b85736",
+  "sources": {
+    "README.md": {
+      "sha256": "157d920a90641cb5ae29d5edaa0335b182e6caf6b3df6484c344fda369b85736"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h : ℕ → ℕ := fun x =>\n  ((Finset.product (Finset.Ico 1 x) (Finset.Ico 1 x)).filter\n    (fun p => p.1 < p.2 ∧ Nat.Coprime p.1 p.2 ∧\n      ArithmeticFunction.sigma 1 p.1 = ArithmeticFunction.sigma 1 p.2)).card\n∀ ε : ℝ, 0 < ε →\n  ∃ x₀ : ℕ, ∀ x : ℕ, x₀ < x → (x : ℝ) ^ ((2 : ℝ) - ε) < (h x : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "192abfa3d370ffe83d1a53353a6be25ef45cad46ff35741c0b6d009ddd6dfb27"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The divisor sum of 1 is 1 and the interval includes 1 whenever x exceeds 1. The value of sigma at 0 plays no role.",
+      "clause": "divisor-sum-definition",
+      "conclusion": "The filter compares the two divisor-sum values by equality in ℕ, as required by the manuscript's definition of h.",
+      "definitions": "ArithmeticFunction.sigma 1 sums the first powers of the positive divisors. On positive n this gives the sum of positive divisors used in Er74b, Section III.",
+      "dependencies": "The expression uses Mathlib's ArithmeticFunction.sigma with exponent 1, as in the fixed Erdos824/Challenge.lean.",
+      "hypotheses": "Each member of either Finset.Ico 1 x has lower bound 1, so both divisor-sum arguments meet the manuscript's positivity condition.",
+      "nonvacuity": "The function is evaluated on actual divisor sums. For example, 14 and 15 each have positive divisors summing to 24.",
+      "quantifiers": "The divisor sum is defined for each positive integer n. The filter uses the definition at both positive coordinates of each pair.",
+      "scope_and_credit": "Erdős introduces σ on printed page 201 of Er74b. The fixed formalization uses the same positive-divisor sum convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer cutoff b = x the pair is excluded. For real x, b < x is equivalent to b < ⌈x⌉ for integer b, including integral x.",
+      "clause": "strict-pair-interval",
+      "conclusion": "Each eligible pair contributes one to h. Finset cardinality counts pairs as objects, even when multiple pairs share a divisor-sum value.",
+      "definitions": "The product of two half-open intervals supplies 1 ≤ a < x and 1 ≤ b < x. Filtering by a < b and taking card gives the required count.",
+      "dependencies": "Mathlib's Finset.Ico, Finset.product, Finset.filter and Finset.card encode exactly the finite set operation and its size.",
+      "hypotheses": "Positivity and both strict inequalities a < b and b < x come from interval membership and the ordering filter.",
+      "nonvacuity": "For x = 16, the pair (14, 15) lies in the count. At x = 15, the strict upper endpoint excludes that same pair.",
+      "quantifiers": "At a given cutoff, the count ranges over all pairs of positive integer coordinates with a < b, with a single copy of each pair.",
+      "scope_and_credit": "This count follows Erdős's definition of h on printed page 201, and the fixed Challenge.lean uses the same half-open natural intervals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair sharing a prime factor fails the coprimality test. An unequal divisor sum fails the other test even when the pair is coprime.",
+      "clause": "coprime-equal-sums",
+      "conclusion": "The resulting cardinality is the number of coprime equal-divisor-sum pairs, so it matches the h term in the conjecture after (6).",
+      "definitions": "Nat.Coprime expresses natural-number gcd equal to 1, and sigma with parameter 1 expresses the ordinary sum of divisors at each coordinate.",
+      "dependencies": "Nat.Coprime and ArithmeticFunction.sigma come from Mathlib. The fixed Challenge.lean combines them with the same conjunction.",
+      "hypotheses": "Both conditions must hold for a pair to enter h. The complete pair predicate also enforces the positive interval and strict ordering.",
+      "nonvacuity": "The simultaneous conditions admit (14, 15) for x > 15, since gcd(14, 15) is 1 and both divisor sums are 24.",
+      "quantifiers": "For every pair supplied by the interval product, the filter checks both coprimality and equality of divisor sums.",
+      "scope_and_credit": "Er74b defines the squarefree count R separately in (5). The saved prior-solution theorem, Erdos824.erdos_824, proves the coprime h assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case ε = 0 lies outside the hypothesis. At ε = 2 the exponent is zero, and ε > 2 gives a negative exponent at a positive cutoff.",
+      "clause": "positive-real-epsilon",
+      "conclusion": "For each positive ε the assertion supplies an eventual lower bound with exponent 2 − ε and a cutoff allowed to depend on ε.",
+      "definitions": "The real parameter ε is subtracted from 2 in an exponent whose type is fixed by the real annotation in the Lean target.",
+      "dependencies": "The target and the fixed upstream theorem quantify over ℝ with Mathlib's strict real order and evaluate the power as a real power.",
+      "hypotheses": "The only restriction on ε is the strict condition 0 < ε. It permits any positive real ε, whether below, equal to, or above 2.",
+      "nonvacuity": "Positive real ε can be taken arbitrarily close to zero. This is what lets the eventual exponent approach 2 and provides the slack for real cutoffs.",
+      "quantifiers": "The statement is universal in real ε. The cutoff is chosen inside that quantifier after the proof of positivity.",
+      "scope_and_credit": "The phrase for every ε > 0 appears on printed page 202 of Er74b and in the type of the saved proof Erdos824.erdos_824.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof uses x above 2 and a large enough threshold for both floor and power bounds. It keeps a strict lower bound for every positive ε, including ε ≥ 2.",
+      "clause": "eventual-strict-lower-bound",
+      "conclusion": "Monotonicity gives h_real(x) ≥ h_nat(n) > n^p ≥ 2^(−p)x^p > x^(2−ε) as soon as x^(ε−δ) > 2^p. Conversely restrict the real assertion to natural cutoffs past a natural number above x₀.",
+      "definitions": "The Lean inequality coerces the natural cutoff x and the count h x to ℝ and writes the same strict lower bound with the power on the left.",
+      "dependencies": "The bridge uses monotonicity of the pair count, natural floors, eventual quantification on ℕ and elementary positive real-power inequalities.",
+      "hypotheses": "For a real x beyond the cutoff take n = ⌊x⌋, so n ≥ x/2 for x ≥ 2, and use the natural theorem at δ = min(ε/2, 1). Then 0 < δ < ε and p = 2 − δ > 0.",
+      "nonvacuity": "Every chosen threshold has larger natural and real cutoffs. Requiring the bound at each of them has the full eventual scope of the source.",
+      "quantifiers": "For each positive real ε one cutoff suffices for every later x. Over ℕ, a strict eventual threshold is equivalent to Filter.atTop by moving it by one if needed.",
+      "scope_and_credit": "Printed page 202 states the asserted direction and every-cutoff quantifier. Erdos824.erdos_824 invokes Final.statement unconditionally, covering this direction for all positive ε.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7789a36480c5ca7a815f8c6bff5c5755bbd9dbb3574c265f0ea6a0a767d16cf",
+  "repository": "lean4human/L4H-20261215-050021-92EB-ErdosCoprimeEqualDivisorSumsNearlyQuadratic",
+  "reviewer_operation": "site-review-mUqueQa3mOVxqc6_md_MJEIpZvSPZpKj9QfWG-MlmJA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er74b assigns h to the coprime count on printed p. 201 and explicitly conjectures the strict h lower bound for every positive ε past x₀(ε) on p. 202 after (6). The pair filter and real-power inequality preserve those conditions. For the passage from natural to real cutoffs, taking a smaller positive δ absorbs the fixed rounding loss, so the two statements have the same truth value. At revision 3, the saved Er74b reference has role original-conjecture and the exact Theorem.lean reference has role prior-solution. Its theorem has the same count and universally quantified conclusion, and invokes Final.statement, which supplies the analytic input to the conditional bound. The saved Formal Conjectures entry presents the statement and has no solution role. The attribution keeps Erdős's original conjecture and credits the later formal proof. https://github.com/cadamcat/equal-divisor-sums-lean4/blob/6280393739de142f3c54160ce7083110ed55f194/AUTHORS.md",
+  "source_digest": "157d920a90641cb5ae29d5edaa0335b182e6caf6b3df6484c344fda369b85736",
+  "target_id": "proposition"
+}
